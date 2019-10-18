@@ -1,4 +1,10 @@
 Welcome to the getLocalIpAddress wiki!
+# 說明:
+getIP 分為兩類:
+1. local IP address : 作為Server使用時 提供IP 給Clinet連線
+2. public IP address: 外部IP, 浮動值, 取得連線到外部Server時自己所使用的IP. 可用以做IP 查詢定位.
+此紀錄提供幾種參考方法取得 local IP
+
 # Main code
         textView1 = (TextView) findViewById(R.id.textview1);
 
@@ -7,7 +13,8 @@ Welcome to the getLocalIpAddress wiki!
             textView1.setText("NULL or space");
         else
             textView1.setText(ip);
-# method code
+# method
+## method1 code
     // get ip address
     public String getLocalIpAddress(){
         try {
@@ -27,6 +34,23 @@ Welcome to the getLocalIpAddress wiki!
         return null;
     }
 
+## method2 code
+    try(final DatagramSocket socket = new DatagramSocket()){
+    	socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
+    	String ip = socket.getLocalAddress().getHostAddress();
+    	return ip;
+    }
+
+## method3 code
+	Socket socket = new Socket();
+	socket.connect(new InetSocketAddress("google.com", 80));
+	return socket.getLocalAddress().toString();
+
+## method4 code
+        InetAddress localhost = InetAddress.getLocalHost(); 
+        System.out.println("System IP Address : " + (localhost.getHostAddress()).trim()); 
+
+		
 # manifest permission
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
